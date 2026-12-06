@@ -2,6 +2,7 @@
 using Carwash.Domain.Entities;
 using Carwash.Application.Contracts;
 using Carwash.Application.Contracts.Orders;
+using Microsoft.Extensions.Logging;
 
 namespace Carwash.Application.Services;
 
@@ -12,10 +13,11 @@ namespace Carwash.Application.Services;
 /// <param name="clientRepository">Репозиторий клиентов</param>
 /// <param name="carRepository">Репозиторий автомобилей</param>
 /// <param name="serviceRepository">Репозиторий услуг</param>
+/// <param name="logger">Логгер</param>
 public class OrderService(IRepository<Order, int> orderRepository,
     IRepository<Client, int> clientRepository, IRepository<Car, int> carRepository,
-    IRepository<Service, int> serviceRepository) :
-    IApplicationService<OrderDto, OrderCreateUpdateDto, int>
+    IRepository<Service, int> serviceRepository, ILogger<OrderService> logger) :
+    IOrderService
 {
     /// <inheritdoc/>
     public async Task<OrderDto> Create(OrderCreateUpdateDto dto)
@@ -61,5 +63,47 @@ public class OrderService(IRepository<Order, int> orderRepository,
         var result = await orderRepository.Update(order);
 
         return Mapper.Map(result);
+    }
+
+    /// <inheritdoc/>
+    public async Task<int> ReceiveOrders(IList<OrderCreateUpdateDto> orders, CancellationToken cancellationToken)
+    {
+        var clients = (await clientRepository.ReadAll()).ToDictionary(c => c.Id);
+        var cars = (await carRepository.ReadAll()).ToDictionary(c => c.Id);
+        var services = (await serviceRepository.ReadAll()).ToDictionary(s => s.Id);
+
+        var saved = 0;
+        foreach (var dto in orders)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (!clients.TryGetValue(dto.ClientId, out var client))
+            {
+                logger.LogWarning("Заказ пропущен: клиент с Id={clientId} не существует {@order}", dto.ClientId, dto);
+                continue;
+            }
+            if (!cars.TryGetValue(dto.CarId, out var car))
+            {
+                logger.LogWarning("Заказ пропущен: автомобиль с Id={carId} не существует {@order}", dto.CarId, dto);
+                continue;
+            }
+            if (!services.TryGetValue(dto.ServiceId, out var service))
+            {
+                logger.LogWarning("Заказ пропущен: услуга с Id={serviceId} не существует {@order}", dto.ServiceId, dto);
+                continue;
+            }
+            if (dto.BoxNumber <= 0)
+            {
+                logger.LogWarning("Заказ пропущен: некорректный номер бокса {box} {@order}", dto.BoxNumber, dto);
+                continue;
+            }
+
+            await orderRepository.Create(Mapper.Map(dto, client, car, service));
+            saved++;
+        }
+
+        logger.LogInformation("Из пачки {total} заказов сохранено {saved}, пропущено {skipped}",
+            orders.Count, saved, orders.Count - saved);
+        return saved;
     }
 }
