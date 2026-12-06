@@ -1,6 +1,5 @@
 ﻿using Carwash.Domain;
 using Carwash.Domain.Entities;
-using Carwash.Application.Contracts;
 using Carwash.Application.Contracts.Orders;
 using Microsoft.Extensions.Logging;
 
