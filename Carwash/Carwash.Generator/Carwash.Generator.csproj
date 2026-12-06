@@ -20,13 +20,5 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="Options\" />
-    <Folder Include="Domain\" />
-    <Folder Include="Infrastructure\" />
-    <Folder Include="Application\" />
-    <Folder Include="Presentation\" />
-  </ItemGroup>
 
 </Project>

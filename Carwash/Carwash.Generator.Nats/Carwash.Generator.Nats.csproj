@@ -17,9 +17,4 @@
     <ProjectReference Include="..\Carwash.ServiceDefaults\Carwash.ServiceDefaults.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Options\" />
-    <Folder Include="Infrastructure\" />
-  </ItemGroup>
-
 </Project>
