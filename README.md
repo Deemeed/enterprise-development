@@ -6,19 +6,19 @@
 
 ## Структура проекта
 
-`Carwash.Domain` - проект с классами предметной области.
-`Carwash.Application` - проект с бизнес-логикой и сервисами.
-`Carwash.Tests` - проект с unit-тестами.
-`Carwash.API` - проект с REST API контроллерами.
-`Carwash.Application.Contracts` - проект с Dto и интерфейсами контрактов.
-`Carwash.Infrastructure.InMemory` - проект с реализацией инфраструктуры inmemory.
-`Carwash.Shared` - проект с общим классом с перечисленными enum-ами.
-`Carwash.Infrastructure.EFCore` - проект с реализацией инфраструктуры EF Core.
-`Carwash.ServiceDefaults` - проект с настройками сервисов по умолчанию.
-`Carwash.AppHost` - проект с хостом приложения.
-`Carwash.Generator.Nats` - приложение-генератор, отправляет заказы в NATS.
-`Carwash.Generator` - служба генерации заказов.
-`Carwash.Infrastructure.Nats` - проект консьюмер, читает заказы из NATS на стороне сервера и сохраняет в БД.
+- `Carwash.Domain` - проект с классами предметной области.
+- `Carwash.Application` - проект с бизнес-логикой и сервисами.
+- `Carwash.Tests` - проект с unit-тестами.
+- `Carwash.API` - проект с REST API контроллерами.
+- `Carwash.Application.Contracts` - проект с Dto и интерфейсами контрактов.
+- `Carwash.Infrastructure.InMemory` - проект с реализацией инфраструктуры inmemory.
+- `Carwash.Shared` - проект с общим классом с перечисленными enum-ами.
+- `Carwash.Infrastructure.EFCore` - проект с реализацией инфраструктуры EF Core.
+- `Carwash.ServiceDefaults` - проект с настройками сервисов по умолчанию.
+- `Carwash.AppHost` - проект с хостом приложения.
+- `Carwash.Generator.Nats` - приложение-генератор, отправляет заказы в NATS.
+- `Carwash.Generator` - служба генерации заказов.
+- `Carwash.Infrastructure.Nats` - проект консьюмер, читает заказы из NATS на стороне сервера и сохраняет в БД.
 
 ## Функциональные возможности
 
