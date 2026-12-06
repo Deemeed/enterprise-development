@@ -55,7 +55,7 @@ CRUD-операции для сущностей:
 
 Используется группировка по услуге и подсчёт количества заказов.
 
-#### GetBoxFreeTimeForSelectedBox_ShouldReturnCorrectFreeTime
+#### GetBoxReleaseTime_ShouldReturnLatestActiveOrderEndTime
 
 Определяет для выбранного бокса мойки время, с которого он освобождается.
 
