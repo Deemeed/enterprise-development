@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.NATS.Net" Version="13.6.4" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
       <PrivateAssets>all</PrivateAssets>
@@ -21,6 +22,7 @@
     <ProjectReference Include="..\Carwash.Application\Carwash.Application.csproj" />
     <ProjectReference Include="..\Carwash.Domain\Carwash.Domain.csproj" />
     <ProjectReference Include="..\Carwash.Infrastructure.EfCore\Carwash.Infrastructure.EfCore.csproj" />
+    <ProjectReference Include="..\Carwash.Infrastructure.Nats\Carwash.Infrastructure.Nats.csproj" />
     <ProjectReference Include="..\Carwash.ServiceDefaults\Carwash.ServiceDefaults.csproj" />
   </ItemGroup>
 

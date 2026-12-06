@@ -1,16 +1,17 @@
-using Carwash.Application.Services;
 using Carwash.Application.Contracts;
+using Carwash.Application.Contracts.Cars;
+using Carwash.Application.Contracts.Clients;
+using Carwash.Application.Contracts.Orders;
+using Carwash.Application.Contracts.Services;
+using Carwash.Application.Services;
 using Carwash.Domain;
 using Carwash.Domain.Entities;
 using Carwash.Infrastructure.EfCore;
 using Carwash.Infrastructure.EfCore.Repositories;
-using Carwash.Application.Contracts.Clients;
-using Carwash.Application.Contracts.Cars;
-using Carwash.Application.Contracts.Services;
-using Carwash.Application.Contracts.Orders;
-using Scalar.AspNetCore;
+using Carwash.Infrastructure.Nats;
 using Carwash.ServiceDefaults;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,8 +27,18 @@ builder.Services.AddTransient<IRepository<Order, int>, OrderEfCoreRepository>();
 builder.Services.AddScoped<IApplicationService<ClientDto, ClientCreateUpdateDto, int>, ClientService>();
 builder.Services.AddScoped<IApplicationService<CarDto, CarCreateUpdateDto, int>, CarService>();
 builder.Services.AddScoped<IApplicationService<ServiceDto, ServiceCreateUpdateDto, int>, ServiceService>();
-builder.Services.AddScoped<IApplicationService<OrderDto, OrderCreateUpdateDto, int>, OrderService>();
+
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IApplicationService<OrderDto, OrderCreateUpdateDto, int>>(sp => sp.GetRequiredService<IOrderService>());
+
 builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+
+builder.AddNatsClient("carwash-nats");
+builder.Services.AddOptions<NatsConsumerOptions>()
+    .BindConfiguration(NatsConsumerOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddHostedService<CarwashNatsConsumer>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
